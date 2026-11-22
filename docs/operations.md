@@ -26,6 +26,8 @@ GitHub can disable scheduled workflows after 60 days without repository activity
 
 Smoke checks use curl, an expected release identifier on manifest/health requests, and short retries for edge propagation. A passing response from an older valid release does not count as success. Manual Run workflow supports `force_deploy` for a validated application change without new monthly data.
 
+After changing the Cloudflare account's workers.dev subdomain, update `PRODUCTION_URL` in `update-monthly-rainfall.yml`. The current production address is `https://madagascar-climate-field-guide.mada-tools.workers.dev`. Validate the deployed release at that address; deployment success alone does not verify an old hostname.
+
 ## Caching
 
 The service worker uses network-first application/manifest/health requests and caches immutable recent tile paths. Returning online visitors receive the active release; offline visitors retain the last cached report with its data-through date. Bump the service-worker cache version when publishing changed historical tile paths or an incompatible application release.

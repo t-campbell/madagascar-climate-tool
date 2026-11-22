@@ -7,10 +7,6 @@ on:
         description: Deploy a validated application change even without a new month
         type: boolean
         default: false
-  # Temporary recovery trigger; remove after the passing run.
-  push:
-    branches: [main]
-    paths: [.github/workflows/update-monthly-rainfall.yml]
   schedule:
     - cron: '17 3 * * 5'
 

@@ -24,3 +24,13 @@ Initial attempts exposed an HTTP-client compatibility issue (Python requests ret
 The temporary push trigger and idle-test step were removed after the passing run. The permanent workflow checks Fridays at 03:17 UTC, publishes only complete new Final months or a needed recovery, and supports manual reruns. The separate read-only watchdog checks freshness and workflow continuity; routine data work needs neither an AI session nor browser sign-in.
 
 Historical rainfall and temperature remain fixed at 1991–2020. The website's recent panel and methods are available in English and Malagasy, with observation dates visible in cached reports.
+
+## Hostname recovery, 2026-11-22
+
+The Cloudflare account subdomain changed from `mada-climate-tool.workers.dev` to `mada-tools.workers.dev`. Updated the monthly workflow's `PRODUCTION_URL` to `https://madagascar-climate-field-guide.mada-tools.workers.dev`.
+
+[Independent production verification 45004693328](https://github.com/t-campbell/madagascar-climate-tool/actions/runs/45004693328) passed at the corrected address. Manifest, health endpoint, historical rainfall/temperature, and current rainfall tiles agreed at Fenoarivo, Antananarivo, and Toliara. Active release remains `324b6dd8f1edbde607e6`, through `2026-10-31`.
+
+[Full updater recovery 45004350465](https://github.com/t-campbell/madagascar-climate-tool/actions/runs/45004350465) encountered a CHIRPS connection timeout on its first attempt and HTTP 429 (Too Many Requests) on its single retry. No more immediate retries were attempted. Acquisition stopped before publishing; existing validated data remain available. Issue #2 remains open for this upstream access failure, rather than the now-resolved hostname mismatch. The normal weekly schedule and independent watchdog remain active.
+
+Removed both temporary recovery triggers after verification. When changing the account subdomain again, update `PRODUCTION_URL` and verify the active release using the new address.
